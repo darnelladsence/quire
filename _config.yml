@@ -1,0 +1,16 @@
+title: Quire
+description: A daily-driver Markdown editor for macOS
+theme: jekyll-theme-cayman
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
+include:
+  - README.md
+exclude:
+  - .DS_Store

@@ -66,3 +66,20 @@ Click the **↻ Retry** button next to the warning to re-fetch.
 
 No. See the [Privacy Policy](privacy.html). Outbound traffic only
 happens when you explicitly trigger it (Run button, schema fetch).
+
+### Why does macOS show a "cannot verify" dialog when I first open a folder?
+
+This is a routine macOS Sequoia (15+) behavior for every sandboxed
+Electron app — Slack, Microsoft Teams, 1Password, and others all hit
+the same warning. What you're seeing is XProtect Remediator scanning
+Chromium's internal IPC handshake file the first time it appears in
+Quire's sandbox temp directory.
+
+**It is safe to dismiss.** Click **Move to Trash** in the dialog — the
+file is no longer needed (Chromium's processes have already exchanged
+the information they needed), Quire keeps working normally, and the
+warning will not appear again.
+
+This is a macOS behavior we cannot suppress from the application side.
+We have filed feedback with Apple and are tracking upstream changes in
+Chromium and Electron that may eventually remove the warning.
